@@ -6,6 +6,9 @@ Quick screenshot/photo markup for Android: translucent highlight boxes and text 
 - **S Pen**: auto-detected on first touch → pen draws, fingers pan/zoom (palm rejection). Hover shows a cursor. Barrel button (or eraser end) + drag deletes boxes. Samsung handwriting-to-text works in the text dialog.
 - Share an image to *Markup Lite* from anywhere, then **Save** (Pictures/MarkupLite) or **Share** the result.
 
+## Auto-screenshot on launch
+Opening the app (icon, S Pen Air Command shortcut, or the **Markup** Quick Settings tile) captures the current screen and opens it in the editor. One-time setup: Settings > Accessibility > Installed apps > Markup Lite > On. Requires Android 11+. Screens that block screenshots (banking apps, DRM video) come back as an error.
+
 ## Install
 Push to GitHub → Actions → *Build Android APK* → download the `MarkupLite-apk` artifact (or the Release asset for `v*` tags) and open it on the phone/tablet.
 

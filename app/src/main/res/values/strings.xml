@@ -1,3 +1,5 @@
 <resources>
     <string name="app_name">Markup Lite</string>
+    <string name="tile_label">Markup</string>
+    <string name="a11y_description">Lets Markup Lite take a screenshot when you open it, so you can mark it up. It does not read screen content.</string>
 </resources>

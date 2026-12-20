@@ -57,6 +57,10 @@ class MarkupViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    fun loadBitmap(bmp: Bitmap) = installBase(bmp)
+
+    var serviceEnabled by mutableStateOf(false)
+
     fun newBlank() {
         val bmp = Bitmap.createBitmap(1240, 1754, Bitmap.Config.ARGB_8888)
         Canvas(bmp).drawColor(android.graphics.Color.WHITE)

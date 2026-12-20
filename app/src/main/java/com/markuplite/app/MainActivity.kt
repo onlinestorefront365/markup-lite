@@ -90,14 +90,33 @@ class MainActivity : ComponentActivity() {
         handleIntent(intent)
     }
 
+    override fun onResume() {
+        super.onResume()
+        vm.serviceEnabled = ScreenshotService.instance != null
+    }
+
     private fun handleIntent(i: Intent?) {
         i ?: return
+        if (i.getBooleanExtra(EXTRA_CAPTURED, false)) {
+            CaptureHolder.take()?.let { vm.loadBitmap(it) }
+            i.removeExtra(EXTRA_CAPTURED)
+            return
+        }
+        if (i.getBooleanExtra(EXTRA_CAPTURE_FAILED, false)) {
+            vm.message = "Screenshot failed (secure screens can't be captured). Try again."
+            i.removeExtra(EXTRA_CAPTURE_FAILED)
+        }
         val uri: Uri? = when (i.action) {
             Intent.ACTION_SEND -> IntentCompat.getParcelableExtra(i, Intent.EXTRA_STREAM, Uri::class.java)
             Intent.ACTION_VIEW, Intent.ACTION_EDIT -> i.data
             else -> null
         }
         uri?.let { vm.loadImage(it) }
+    }
+
+    companion object {
+        const val EXTRA_CAPTURED = "captured"
+        const val EXTRA_CAPTURE_FAILED = "capture_failed"
     }
 }
 
@@ -141,9 +160,19 @@ private fun App(vm: MarkupViewModel, onShare: () -> Unit) {
                 ) {
                     Text("Quick markup", style = MaterialTheme.typography.headlineMedium)
                     Text(
-                        "Open a screenshot or photo, or share one to this app from anywhere.",
+                        "Launch this app (or its Quick Settings tile) to mark up the current screen, or open/share an image.",
                         style = MaterialTheme.typography.bodyMedium,
                     )
+                    if (!vm.serviceEnabled) {
+                        val ctx = androidx.compose.ui.platform.LocalContext.current
+                        Text(
+                            "To auto-screenshot on launch: Settings > Accessibility > Installed apps > Markup Lite > turn on.",
+                            style = MaterialTheme.typography.bodyMedium,
+                        )
+                        Button(onClick = {
+                            ctx.startActivity(Intent(android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS))
+                        }) { Text("Enable auto-screenshot") }
+                    }
                     Button(onClick = pick) { Text("Open image") }
                     OutlinedButton(onClick = vm::newBlank) { Text("Blank page") }
                 }
